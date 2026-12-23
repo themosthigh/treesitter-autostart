@@ -1,0 +1,32 @@
+*treesitter-autostart.txt*   Autostart and autodownload Tree-sitter grammars
+
+==============================================================================
+INTRODUCTION                                       *treesitter-autostart-intro*
+
+`treesitter-autostart` automatically starts Neovim's built-in Tree-sitter
+highlighting when a valid filetype is detected, and asynchronously downloads
+missing grammars on file mount using `nvim-treesitter` (`main` branch).
+
+==============================================================================
+SETUP                                              *treesitter-autostart.setup*
+
+Call `setup()` in your configuration: >lua
+  require("treesitter-autostart").setup({
+    enable = true,
+    fileType = "all", -- "all" or string[] e.g. { "lua", "rust", "typescriptreact" }
+    ensure_installed = {}, -- optional string[] of grammars to install on setup
+  })
+<
+OPTIONS ~
+
+• `enable` (`boolean`, default: `true`)
+  Enable or disable Tree-sitter autostart.
+
+• `fileType` (`"all"|string[]`, default: `"all"`)
+  `"all"` to autostart for any valid detected filetype, or a list of specific
+  filetypes.
+
+• `ensure_installed` (`string[]`, default: `{}`)
+  List of grammars/filetypes to ensure are downloaded asynchronously on setup.
+
+vim:tw=78:ts=8:et:ft=help:norl:
